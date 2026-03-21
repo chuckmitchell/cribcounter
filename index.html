@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crib Counter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="header">
+      <div class="header-ornament">♠ ♥ ♦ ♣</div>
+      <h1>Crib Counter</h1>
+      <p class="tagline">Can you count what's in your hand?</p>
+    </header>
+
+    <main class="game">
+
+      <div class="mode-bar">
+        <label class="mode-toggle">
+          <input type="checkbox" id="cribMode">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="mode-label">Scoring a crib <em>(flush requires 5 suited)</em></span>
+        </label>
+        <button class="btn-tips" id="tipsBtn" aria-expanded="false" aria-controls="tipsPanel">?</button>
+      </div>
+
+      <div class="tips-panel" id="tipsPanel" hidden>
+        <h3 class="tips-heading">Counting Tips</h3>
+
+        <div class="tips-section">
+          <h4 class="tips-cat">Fifteens <span class="tips-pts">2 pts each</span></h4>
+          <p>Any combination of cards whose face values sum to 15 scores 2 pts. Check every possible subset — 2-card, 3-card, 4-card, and all 5. Aces = 1; all face cards (J, Q, K) = 10.</p>
+          <p class="tips-example">e.g. 6♠ 9♥ K♦ 2♣ + starter 3♥ → 6+9, 2+3+K(10) = two fifteens = 4 pts</p>
+          <p class="tips-tip">💡 A 5 pairs with any 10-value card for a fifteen. Count how many 10s, Js, Qs, Ks are in all 5 cards — that's how many fifteens your 5 creates.</p>
+        </div>
+
+        <div class="tips-section">
+          <h4 class="tips-cat">Pairs <span class="tips-pts">2 pts per pair</span></h4>
+          <p>Two cards of the same rank = 2 pts. Three of a kind contains 3 pairs = 6 pts. Four of a kind contains 6 pairs = 12 pts. Only rank matters — suits are irrelevant.</p>
+          <p class="tips-example">e.g. K♠ K♥ K♦ = pair royal = 6 pts &nbsp;·&nbsp; 7♠ 7♦ = 2 pts</p>
+        </div>
+
+        <div class="tips-section">
+          <h4 class="tips-cat">Runs <span class="tips-pts">1 pt per card</span></h4>
+          <p>Three or more cards with consecutive ranks score 1 pt per card in the run. Suits don't matter. A pair within a run creates a <em>double run</em> — each unique ordering of the run counts separately.</p>
+          <p class="tips-example">e.g. 3-4-5 = 3 pts &nbsp;·&nbsp; 3-4-4-5 = two runs of 3 + a pair = 8 pts &nbsp;·&nbsp; 3-4-5-6 = 4 pts</p>
+          <p class="tips-tip">💡 Look for runs first among 5 cards, then 4, then 3. Once you find a run length, stop — shorter runs don't also score.</p>
+        </div>
+
+        <div class="tips-section">
+          <h4 class="tips-cat">Flush <span class="tips-pts">4 or 5 pts</span></h4>
+          <p>All 4 cards in your <em>hand</em> the same suit = 4 pts. If the starter also matches = 5 pts. <strong>In a crib</strong>, a 4-card flush scores nothing — all 5 cards must match for 5 pts.</p>
+          <p class="tips-example">e.g. hand of ♠♠♠♠ + starter ♥ = 4 pts &nbsp;·&nbsp; hand of ♠♠♠♠ + starter ♠ = 5 pts</p>
+        </div>
+
+        <div class="tips-section">
+          <h4 class="tips-cat">Nobs <span class="tips-pts">1 pt</span></h4>
+          <p>A jack in your hand whose suit matches the starter card scores 1 pt. Only applies to jacks in the hand — not the crib, and not the starter jack itself.</p>
+          <p class="tips-example">e.g. J♥ in hand + starter 9♥ = 1 pt for nobs</p>
+        </div>
+      </div>
+
+      <div class="table">
+        <div class="hand-group">
+          <div class="section-label" id="handLabel">Hand</div>
+          <div class="cards-row" id="handCards"></div>
+        </div>
+        <div class="table-divider"></div>
+        <div class="starter-group">
+          <div class="section-label">Starter</div>
+          <div class="cards-row" id="starterCard"></div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="score-row">
+          <label for="scoreInput" class="score-label">Your count</label>
+          <input type="number" id="scoreInput" min="0" max="29" placeholder="?" autocomplete="off">
+          <button id="submitBtn" class="btn-submit">Submit</button>
+        </div>
+        <div class="key-hint">↵ Enter to submit</div>
+      </div>
+
+      <div class="feedback-area" id="feedbackArea" hidden>
+        <div class="verdict" id="verdict"></div>
+        <div class="breakdown" id="breakdown"></div>
+        <button id="newHandBtn" class="btn-new">Deal New Hand</button>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      <span>Highest possible hand: 29 pts &nbsp;·&nbsp; Most common score: 4 pts</span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
