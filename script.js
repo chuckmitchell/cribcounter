@@ -224,13 +224,12 @@ function updateStats(correct, diff) {
     session.streak = 0;
     session.pointsMissed += Math.abs(diff);
   }
-  ['statStreak', 'statMissed'].forEach(id => {
+  [['statStreak', session.streak], ['statMissed', session.pointsMissed]].forEach(([id, value]) => {
     const el = document.getElementById(id);
-    el.textContent = id === 'statStreak' ? session.streak : session.pointsMissed;
+    el.textContent = value;
     el.classList.remove('bump');
-    void el.offsetWidth; // force reflow to restart animation
+    void el.offsetWidth; // reflow so animation restarts
     el.classList.add('bump');
-    el.addEventListener('transitionend', () => el.classList.remove('bump'), { once: true });
   });
 }
 
