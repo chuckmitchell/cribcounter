@@ -653,8 +653,8 @@ body {
 /* ─── Mobile ─────────────────────────────────────────────── */
 @media (max-width: 560px) {
   :root {
-    --card-w: 62px;
-    --card-h: 87px;
+    --card-w: 76px;
+    --card-h: 106px;
   }
 
   body {
@@ -707,9 +707,9 @@ body {
 
   .cards-row { gap: 7px; }
 
-  .center-pip { font-size: 24px; }
-  .corner .rank { font-size: 13px; }
-  .corner .suit { font-size: 10px; }
+  .center-pip { font-size: 34px; }
+  .corner .rank { font-size: 17px; }
+  .corner .suit { font-size: 13px; }
 
   /* Input */
   .input-area {
