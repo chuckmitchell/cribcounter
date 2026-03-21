@@ -213,6 +213,27 @@ function buildBreakdownHTML(score) {
   return rows + total;
 }
 
+// ─── Session Stats ─────────────────────────────────────────────────────────
+
+const session = { streak: 0, pointsMissed: 0 };
+
+function updateStats(correct, diff) {
+  if (correct) {
+    session.streak++;
+  } else {
+    session.streak = 0;
+    session.pointsMissed += Math.abs(diff);
+  }
+  ['statStreak', 'statMissed'].forEach(id => {
+    const el = document.getElementById(id);
+    el.textContent = id === 'statStreak' ? session.streak : session.pointsMissed;
+    el.classList.remove('bump');
+    void el.offsetWidth; // force reflow to restart animation
+    el.classList.add('bump');
+    el.addEventListener('transitionend', () => el.classList.remove('bump'), { once: true });
+  });
+}
+
 // ─── Game State ────────────────────────────────────────────────────────────
 
 let currentGame = null;
@@ -281,6 +302,8 @@ function submitGuess() {
   // Build verdict
   let verdictHTML  = '';
   let feedbackClass = 'feedback-area ';
+
+  updateStats(diff === 0, diff);
 
   if (diff === 0) {
     verdictHTML = `
